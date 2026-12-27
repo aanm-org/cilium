@@ -36,18 +36,18 @@ concurrency:
 jobs:
   commit-status-start:
     name: Commit Status Start
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       statuses: write
     steps:
       - name: Set initial commit status
-        uses: cilium/actions/set-commit-status@687b48a0547e534dd7270d5069a5ab7967c0e907 # main
+        uses: cilium/actions/set-commit-status@079219db27301da70306eb5c0a038dc21c59781b # main
         with:
           sha: ${{ inputs.SHA || github.sha }}
 
   lint:
     name: Lint image build logic
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       # To be able to access the repository with actions/checkout
       contents: read
